@@ -2,8 +2,7 @@ TRC revolves around 'Sheets'
 
 # Core concepts
 ## Contents
-A sheet is a rectangular table of data, like a CSV. 
-The most important column is the primary key, which has a well-known name of "RecId" and is column 0. 
+A sheet is a rectangular table of data, like a CSV. Column 0 is the primary key and has a well-known name of "RecId". 
 
 You can GET the sheets contents. GET accepts certain options:
 * a [[filter expression|expressions]] to extract a subset of rows
@@ -35,7 +34,10 @@ r1, 105
 
 
 ## Columns 
-A sheet has metadata about the columns. This includes things like:
+A sheet has metadata about the columns. 
+The most important column is the primary key, which has a well-known name of "RecId" and is column 0.
+
+This includes things like:
 * an internal name (ie, 'api name', 'slug'). The name is short and limited to alphanumeric characters.  For example, "support". 
 * A display name. This can be longer and even a full question. For example, "Do you support Bob for city council?"
 * A column Type 
@@ -45,6 +47,8 @@ A sheet has metadata about the columns. This includes things like:
 ## Deltas
 Sheets are strongly versioned and have a linear, well-ordered, monotonically increasing, version number. Each POST becomes a discrete increments to the version count. 
 
+Deltas are strongly analogous to a centralized source control system. They have a version control number, are append-only, and provide a complete history.  If you change a single cell many times, each change has a delta. 
+
 You can GET the list of deltas to a sheet. This can give you the full version history and see how cells have changed. 
 The delta provides:
 * the username that made the change
@@ -52,9 +56,12 @@ The delta provides:
 * timestamp, and GPS 
 * contents of change
 
+
+
 ## Children 
 
 A sheet can have child sheets. A child sheet is a subset of the parent sheet where that subset is defined either as:
+
 1. A [[filter expression|expressions]] - When the parent is updated, the filter can be reapplied to change which rows are included in the child sheet. 
 2. A static list of RecIds. 
 
