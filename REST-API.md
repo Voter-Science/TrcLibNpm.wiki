@@ -36,6 +36,28 @@ Would be represented as JSON like this:
 ```
 Column major is a more compact wire format than row-major. 
 
+## Standard Column Names
+TRC uses certain well-known column names
+
+Field Name | Type | Description
+----|------|----
+RecId | string | The primary key. 
+FirstName | string  | A person's first name
+LastName| string | A person's last name
+Gender | string | a person's gender 
+Birthday | string | person's birthday 
+Address | string |  street address
+City | string | 
+Zip | string |
+State | string |
+Lat | double | geocoding of address
+Long | double | 
+Party | int | a 1...5 party Id score. 
+PrecinctName | string | the name of the precinct 
+
+
+The most important column is RecId. This is Case sensitive, no spaces, and should always be column 0 in any data rectangles. If you've imported TRC from an exterior source, this can be the external ID. 
+
 
 # Login 
 Calls to read/write to sheets are protected with an Authorization header containing a JSON Web Token (JWT).
@@ -80,7 +102,7 @@ The Server specifies the server endpoint for accessing the sheet.
 
 
 # Reading and writing sheet contents 
-TRC is write-dominant. Clients will pull down the sheet contents as a large request, cache it locally, and then submit many incremental updates as information is filled out. 
+TRC is write-dominant. Clients will pull down the sheet contents as a large request, cache it locally, and then submit many incremental updates as information is filled out. See [[Sheets]] for more details on the semantics of sheets. 
 
 ## Reading 
 To download the sheet contents 
