@@ -16,7 +16,7 @@ Accept: application/json
 ```
 Token is obtained from the login call. 
 
-## "Data Rectables"
+## "Data Rectangles"
 TRC works with tabular data (data rectangles). It can accept text/CSV format, but it is strongly advised to use JSON. 
 TRC's uses a column-major JSON representation where all values are strings. 
 
