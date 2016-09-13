@@ -16,8 +16,8 @@ Accept: application/json
 ```
 Token is obtained from the login call. 
 
-## Table format
-TRC works with tabular data. It can accept text/CSV format, but it is strongly advised to use JSON. 
+## "Data Rectables"
+TRC works with tabular data (data rectangles). It can accept text/CSV format, but it is strongly advised to use JSON. 
 TRC's uses a column-major JSON representation where all values are strings. 
 
 So this CSV format:
@@ -34,6 +34,7 @@ Would be represented as JSON like this:
   "Name" : [ "Bob", "Fred" ]
 }
 ```
+Column major is a more compact wire format than row-major. 
 
 
 # Login 
@@ -49,7 +50,9 @@ POST https://TRC-login.voter-science.com/login/code2
 Content-Type: application/json
 
 {
-    "Code" : "1234"
+    "AppName" : "appname",
+    "AppSecretId" : "secret", 
+    "Code" : "1234" // user's secret code
 }
 ```
 
@@ -88,17 +91,32 @@ accepts: application/json
 ```
 
 It's important to include the accept header to retrieve results as JSON. 
+The GET endpoint can also accept a filter or select expression to request certain columns.  See [[Expressions]] for expression grammar. 
+
+```
+GET {endpoint}/{sheetId}?filter=<filter expression>&select=Column1,Column2
+``` 
 
 ## Writing 
 
 ```
 POST {endpoint}/{sheetId}
 ```
-Body is the contents to post. 
-Return result is the new version number (as a string). If other users are simultaneously editing this sheet, the version number may be higher than expected. 
+Body is the contents to post as a data rectangle. Column 0 should be "RecId". 
 
-Note that body should be a subset of the sheet. 
+Return result is the new version number (as a string). If other users are simultaneously editing this sheet, the version number may be higher than expected. In that case, clients can call the history APIs to fetch changes from other users. 
 
+Note that body should be a subset of the sheet to update. 
+
+So posting this body will update RecId R1's score to 100. 
+```
+{ "RecId" : ["R1"], "Score" : [ "100"] }
+```
+
+And this will update both the Score and age columns:
+```
+{ "RecId" : ["R1"], "Score" : [ "100"],  "Age" : ["11"] }
+```
 
 
 
