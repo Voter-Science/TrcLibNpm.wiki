@@ -108,7 +108,7 @@ TRC is write-dominant. Clients will pull down the sheet contents as a large requ
 To download the sheet contents 
 
 ```
-GET {endpoint}/{sheetid}
+GET {endpoint}/sheets/{sheetid}
 accepts: application/json 
 ```
 
@@ -116,13 +116,13 @@ It's important to include the accept header to retrieve results as JSON.
 The GET endpoint can also accept a filter or select expression to request certain columns.  See [[Expressions]] for expression grammar. 
 
 ```
-GET {endpoint}/{sheetId}?filter=<filter expression>&select=Column1,Column2
+GET {endpoint}/sheets/{sheetId}?filter=<filter expression>&select=Column1,Column2
 ``` 
 
 ## Writing 
 
 ```
-POST {endpoint}/{sheetId}
+POST {endpoint}/sheets/{sheetId}
 ```
 Body is the contents to post as a data rectangle. Column 0 should be "RecId". 
 
