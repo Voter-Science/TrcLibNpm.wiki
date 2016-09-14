@@ -98,7 +98,18 @@ The AuthToken should be passed to all future requests as a Authorization bearer 
 The sheetId specifies the unique sheet identifier for the target sheet. This is a stable value and can be cached client-side. If a single sheet is shared my many volunteers, then there may be many login codes pointing to the same sheet. 
 The Server specifies the server endpoint for accessing the sheet. 
 
+## Getting current user
+You can find out the current user from an auth token:
+```
+GET {endpoint}/userinfo
+```
 
+This returns:
+
+Field Name | Type | Description
+----|------|----
+Name | string | User name for this auth token.  
+SheetId | string  | The topmost sheet Id that this user has access to. 
 
 
 # Reading and writing sheet contents 
@@ -176,5 +187,16 @@ Where ColumnType is an enum of the following values:
 * Boolean - 
 * Percent - 
 
+# History 
+You can pull up individual changes by version number
+
+```
+GET {endpoint}/sheets/{sheetId}/history/{version}
+```
+Where 'version' is the version returned by the POST that made the commit. 
+
+This will return the data rectangle of the change (corresponding to the body of the post). 
+
+Clients can use this endpoint to pick up changes from  other clients in realtime and apply them to their local copy. 
 
 
