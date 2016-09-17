@@ -4,7 +4,7 @@ TRC supports a basic expression language for applying filters.
 * `City == 'Kirkland'` - select rows where the city is kirkland.
 * `history > 35% && history < 0.5` - the history value is between 35% and 50%. 
 * `IsFalse(XVoted) && IsTrue(XTargerPri)` - select rows where XVoted is false and XTargetPri is true. 
-* `Party =[4,5]` - the party value is in the set of [4,5]
+* `Party ==[4,5]` - the party value is in the set of [4,5]
 * `Party !=[1,5]` - the party value is not 1 or 5. 
 
 ## Rules
