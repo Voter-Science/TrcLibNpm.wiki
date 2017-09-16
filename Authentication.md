@@ -9,14 +9,15 @@ Where:
 | redirectUri | a uri back to you application |
 
 
-1. Your application should direct to this URI in the browser:
-GET {endpoint}/web/login?client_id={clientId}&response_type=code&redirect_uri={redirectUri}
+1. **Starting the login flow** Your application should direct to this URI in the browser:
 
-2. On successful login, the browser will be redirected back to {redirectUri} and passed a 'code' or 'error' on the query parameters
+`GET {endpoint}/web/login?client_id={clientId}&response_type=code&redirect_uri={redirectUri}`
+
+2. **Handling the redirect uri** On successful login, the browser will be redirected back to {redirectUri} and passed a 'code' or 'error' on the query parameters
 If 'error' is set, then login failed. 
 From your redirect Uri, call the token exchange endpoint:
 
-POST {endpoint}/web/login/gettoken
+`POST {endpoint}/web/login/gettoken`
 
 With a body:
 
@@ -36,3 +37,11 @@ You will receive a json reponsse back:
 
 Pass the access_token as the 'authorization bearer [access_token]'  on all future calls. 
 
+
+3. **Validating the token** 
+Once you have a token, you can make an API call to this endpoint to get the user information. 
+
+```
+GET {endpoint}/me
+Authorization: Bearer [access_token]
+```
