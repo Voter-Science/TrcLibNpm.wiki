@@ -15,12 +15,7 @@ TRC supports a basic expression language for applying filters.
 | String | enclosed in single quotes |  string literal. | 'hello' |
 | Number | (0-9)+ | can be be integer or decimal. If a number ends in %, it's converted to decimal (divide by 100). | 15; .12; 45% |
 | Boolean | case-insensitive 'true' or 'false' | boolean value |  True, TRUE, true, False, FALSE |
-
-## Coercion and comparison rules
-
-* String and identifier comparison is case insensitive 
-* Booleans: IsTrue(), IsFalse(): The expressions are flexible on coercing values to booleans. 0, 0.0, blank, "False" all translate to False. IsFalse() is defined as !IsTrue() 
-
+| Sets |  | unordered set. May only appear on the RHS of an expression | [1,3] 
 
 ## Operators 
 
@@ -32,9 +27,28 @@ TRC supports a basic expression language for applying filters.
 | <= | Less than or equals |
 | > | Greater than |
 | > | Greater than or equals |
-| && | Binary And | 
+| && | Binary And.  | 
 | \|\| | Binary Or | 
 
+### Coercion and comparison rules
+
+* String and identifier comparison is case insensitive 
+* Strings may coerce. For example, `(3 == '3')` evaluates to true since the number 3 is converted to a string. 
+* Booleans: IsTrue(), IsFalse(): The expressions are flexible on coercing values to booleans. 0, 0.0, blank, "False" all translate to False. IsFalse() is defined as !IsTrue() 
+
+For Binary operations, you may need to use IsTrue/IsFalse/IsBlank/etc to coerce the arguments to boolean values. 
+
+
+### Range
+supports combining less than to form a range expression like: `.15 < b < 54` or `32 <= b <= 50`
+
+`a < x < b` is semantically the same as `(a < x) && (x < b)`
+
+### Set comparison
+Semantics for set comparison: 
+`x == [a,b,c]` is the same as `(x==a || x==b || x == c)`.
+
+`x != [a,b,c]` is the same as `!(x == [a,b,c])`
 
 ## Functions
 
