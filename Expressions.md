@@ -7,13 +7,20 @@ TRC supports a basic expression language for applying filters.
 * `Party ==[4,5]` - the party value is in the set of [4,5]
 * `Party !=[1,5]` - the party value is not 1 or 5. 
 
-## Rules
+## terminals 
 
-* identifiers map to columns.
-* string literals are enclosed in single quotes
-* numbers can be be integer or decimal. If a number ends in %, it's converted to decimal (divide by 100). 
-* String comparison is case insensitive 
+| Kind | Rule | Description | Example |
+| --- | --- | --- | --- |
+| Identifier | A-Za-z0-0_ | These map to column names.  | FirstName, Worker_Id |
+| String | enclosed in single quotes |  string literal. | 'hello' |
+| Number | (0-9)+ | can be be integer or decimal. If a number ends in %, it's converted to decimal (divide by 100). | 15; .12; 45% |
+| Boolean | case-insensitive 'true' or 'false' | boolean value |  True, TRUE, true, False, FALSE |
+
+## Coercion and comparison rules
+
+* String and identifier comparison is case insensitive 
 * Booleans: IsTrue(), IsFalse(): The expressions are flexible on coercing values to booleans. 0, 0.0, blank, "False" all translate to False. IsFalse() is defined as !IsTrue() 
+
 
 ## Operators 
 
@@ -46,15 +53,19 @@ Aggregators can take an arbitrary number of scalar arguments
 | CountUnique(x1,x2,x3...) | returns the count of unique values  | 
 | Average(x1,x2,x3...) | returns the arithmetic average | 
 
-### 
-| Function | Description | 
-| --- | --- |
-| Concat(x1,x2,...) | Concatate strings together  |
-| Concat2(x1,x2,...) | Concatate strings together, join with spaces  |
-| IsBlank(x) | returns whether the value is whitespace. IsBlank(0) == false.  |
-| Concat | Concatate strings together  |
+### Common functions 
+| Function | Description | Examples 
+| --- | --- | --- |
+| Concat(x1,x2,...) | concatenate strings together directly.  | Concat('a', 'b') == 'ab' |
+| Concat2(x1,x2,...) | concatenate strings together, join with spaces  | Concat2('a',b') = 'a b' |
+| IsBlank(x) | returns whether the value is whitespace. | IsBlank('') == true; IsBlank(0) == false. |
 | IsTrue(x) | returns if x coerces to true |
 | IsFalse(x) | returns if x coerces to false |
-| Age(x) | returns age in years. If x is an int, returns as is. IF x is a dateTime, return (now-x).TotalYears. |
-| Hash(x) | returns a one-way hash of x |
+| Age(x) | returns age in years. If x is an int, returns as is. IF x is a dateTime, return (now-x).TotalYears. |  Age(12) == 12; Age('6/1/2015') == 3 | 
 
+
+### Advanced 
+| Function | Description | Examples 
+| --- | --- | --- |
+| Norm(x) | Normalize a string.  | | 
+| Hash(x) | returns a deterministic one-way hash of x | |
