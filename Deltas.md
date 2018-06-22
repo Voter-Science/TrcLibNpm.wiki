@@ -19,7 +19,28 @@ A delta includes:
 ### Contents
 The contents in a delta is a rectangle of data that gets PATCHed to the main sheet. A blank cell means "no change". The sentinel value '---' means clear a cell.  
 
+You can POST a delta to the sheet to update it.  The POST can be any subset of the sheet but it must include a RecId column in it so that TRC knows which rows are being modified. 
 
+```
+RecId, Name, Score, Tag
+r1, Bob, 100, ab
+r2, Ed, 150, cd
+```
+
+GET  can pull the whole sheet. 
+
+To update just Ed's score to 155, you can POST:
+```
+RecId, Score
+r2,155
+```
+
+To add 5 to all scores
+```
+RecId, Score
+r2, 155, 
+r1, 105
+```
 
 ### Offline Usage
 The Delta's timestamp tells you when the delta was received by the server. But if the device was offline, the actual edits could have been made earlier. The contents can include "client-side" timestamp and geo locations. These are specified by the special column names `XLastModified`, `XLat`, and `XLong`. 
