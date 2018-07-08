@@ -6,6 +6,9 @@ The JScript (Node) wrapper for these APIs are at: https://github.com/Voter-Scien
 
 # Common concepts
 
+## Login 
+See [[Authentication]] for the login flow and getting the auth token. 
+
 ## Common headers 
 TRC is a RESTful API that uses JSON. 
 After the initial login call, assume all calls require:
@@ -34,7 +37,7 @@ Would be represented as JSON like this:
   "Name" : [ "Bob", "Fred" ]
 }
 ```
-Column major is a more compact wire format than row-major. 
+Column-major is a more compact wire format than row-major. 
 
 ## Standard Column Names
 TRC uses certain well-known column names
@@ -54,62 +57,14 @@ Lat | double | geocoding of address
 Long | double | 
 Party | int | a 1...5 party Id score. 
 PrecinctName | string | the name of the precinct 
-
+XLat | double| client location when submitting data
+XLong | double| 
+XLastModified  | date | Client timestamp when submitting data. 
 
 The most important column is RecId. This is Case sensitive, no spaces, and should always be column 0 in any data rectangles. If you've imported TRC from an exterior source, this can be the external ID. 
 
+The 'X' columns are system columns and can be used to help with the offline experience. See [[Deltas]] for more details.
 
-# Login 
-Calls to read/write to sheets are protected with an Authorization header containing a JSON Web Token (JWT).
-Given a sheet, you can get a short “access code” (such as “ABCD1234”) which can be distributed to volunteers to enable them to access a sheet.  
-The REST API lets apps convert an access code to a JWT to access a sheet. 
-
-Converts an canvas code into a JWT.  This is a public endpoint and requires no authentication. 
-Sample request:
-
-```
-POST https://TRC-login.voter-science.com/login/code2
-Content-Type: application/json
-
-{
-    "AppName" : "appname",
-    "AppSecretId" : "secret", 
-    "Code" : "1234" // user's secret code
-}
-```
-
-
-Sample Response:
-```
-HTTP/1.1 200 OKcache
-Cache-Control: no-
-Pragma: no-cache
-Content-Type: application/json; charset=utf-8
-Content-Length: 266
-
-{
-    "AuthToken": "eyJ0...",
-    "SheetId" : "5939871231",
-    "Server": "https://server-1.Voter-Science.com"
-}
-```
-
-The AuthToken should be passed to all future requests as a Authorization bearer token. 
-The sheetId specifies the unique sheet identifier for the target sheet. This is a stable value and can be cached client-side. If a single sheet is shared my many volunteers, then there may be many login codes pointing to the same sheet. 
-The Server specifies the server endpoint for accessing the sheet. 
-
-## Getting current user
-You can find out the current user from an auth token:
-```
-GET {endpoint}/userinfo
-```
-
-This returns:
-
-Field Name | Type | Description
-----|------|----
-Name | string | User name for this auth token.  
-SheetId | string  | The topmost sheet Id that this user has access to. 
 
 
 # Reading and writing sheet contents 
@@ -188,6 +143,16 @@ Where ColumnType is an enum of the following values:
 * Percent - 
 
 # History 
+
+You can pull up all changes (see [[Deltas]]):
+```
+GET {endpoint}/sheets/{sheetId}/deltas
+GET {endpoint}/sheets/{sheetId}/deltas?start=XX&end=XXX&continuationToken=XXX
+```
+There can be 1000s of deltas and this may pagination through. 
+
+
+
 You can pull up individual changes by version number
 
 ```
@@ -200,3 +165,58 @@ This will return the data rectangle of the change (corresponding to the body of 
 Clients can use this endpoint to pick up changes from  other clients in realtime and apply them to their local copy. 
 
 
+# Sharing 
+
+Share out a specific sheet with a new user. 
+```
+POST {endpoint}/sheets/{sheetId}/share?email=value
+```
+
+The user will immediately have permission to the sheet and it will show in their sheet list.
+
+This will return a ShareSheetResult that includes a secret 'share code'. This code can then be used to grant access:
+```
+    public class ShareSheetResult
+    {
+        public string Code { get; set; }
+        public string Email { get; set; }
+    }
+```
+However, since the specified user already had permission, this code can be ignored. 
+Sharing a sheet with a user will add both users to each other's friend's list. 
+
+# User Info 
+
+Get information about the currently logged in user
+```
+GET {endpoint}/me 
+```
+
+
+TRC records associations between users. 
+
+```
+GET {endpoint}/me/friends?expand=true
+```
+
+Returns a FriendResult:
+```
+    public class FriendResult
+    {
+        public UserDetails[] FriendDetails { get; set; }
+    }
+
+    public class UserDetails
+    {
+        // TRC's native user identity
+        // This is the only guaranteed non-null field. Commonly starts with "TU_"
+        public string Id { get; set; }
+
+        // Primary email for the user. 
+        // Gauranteed non-null
+        public string Email { get; set; }
+
+        // Optional User name.  commonly null if not provided. 
+        public string Name { get; set; }
+    }  
+```
