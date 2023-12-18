@@ -4,7 +4,8 @@ This enables services to directly interface with voter-science APIs, on behalf o
 
 # OAuth2 login 
 
-TRC supports an OAuth2 web-based login ( https://tools.ietf.org/html/rfc6749#section-4.2.1 ) 
+TRC supports an OAuth2 web-based login ( https://tools.ietf.org/html/rfc6749#section-4.2.1 ). 
+This is ideal for on-behalf-of a user access. 
 
 Where:
 
