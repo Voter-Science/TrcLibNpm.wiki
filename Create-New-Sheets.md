@@ -58,6 +58,12 @@ Content-type: application/json
                 "PossibleValues" : [ "Yes", "No", "Maybe"]
             }          
             // Can add more questions here. 
+
+            // For extra read-only columns (beyond the standard schema), describe here. 
+            {
+                "Name" : "ExtraData", // API name, must match Data record below
+                "IsReadOnly" : true
+            }   
         ],
         // Data is conceptually a CSV file, and is encoded inline in Row-major order. 
         "Data": {
@@ -69,7 +75,8 @@ Content-type: application/json
             "City" : ["Woodinville", "Woodinville", "Woodinville"],
             "Zip" : ["98072", "98072", "98072" ],
             "Party" : ["1", "2", "5"],
-            "State" : ["WA", "WA", "WA"]
+            "State" : ["WA", "WA", "WA"],
+            "ExtraData": ["red", "green", "blue"]
         }
     }
    // Optional, can provide a webhook that will be fired when provisioning is complete. 
