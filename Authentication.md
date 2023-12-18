@@ -1,3 +1,7 @@
+# API Key login
+You can contact info@voter-science.com to get an API key. 
+This enables services to directly interface with voter-science APIs, on behalf of that service. 
+
 # OAuth2 login 
 
 TRC supports an OAuth2 web-based login ( https://tools.ietf.org/html/rfc6749#section-4.2.1 ) 
