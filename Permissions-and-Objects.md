@@ -4,6 +4,8 @@ Voter-science uses an [ACL Pattern](https://en.wikipedia.org/wiki/Access-control
 
 Voter-Science then maintains a permission matrix of which users can access which objects. 
  
+If you created the object, you gain permission by default. 
+
 If you have permission to an object, you can invite others to the same level of permission as you have. 
 
 ```
