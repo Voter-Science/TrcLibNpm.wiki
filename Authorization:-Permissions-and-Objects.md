@@ -1,4 +1,4 @@
-Voter-science uses an [ACL Pattern](https://en.wikipedia.org/wiki/Access-control_list) for permissions checks. There are 2 key concepts: 
+Voter-science Authorization model is an [ACL Pattern](https://en.wikipedia.org/wiki/Access-control_list) for permissions checks. There are 2 key concepts here: 
 - Users  - Voter-science identifies users by their email. The email is case insensitive, but not normalized. `JohnSmith@contoso.com`  (without a period) and `John.Smith@contoso.com` (with a period) are 2 different users. 
 - Objects - such as Sheets, SheetLists, Queries, Reports, and Surveys.
 
