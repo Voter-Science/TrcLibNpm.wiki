@@ -78,7 +78,11 @@ Content-type: application/json
             "State" : ["WA", "WA", "WA"],
             "ExtraData": ["red", "green", "blue"]
         }
-    }
+    },
+
+    // If set, automatically sets the topology to pre-split the sheet by the given columnn name. 
+    // "AutoCreateChildrenForColumnName" : "columnName",
+
    // Optional, can provide a webhook that will be fired when provisioning is complete. 
    // This will POST and have a 'SheetId' property in the body. 
    //  "OnCompleteWebhook" : "https://contoso.com/Mysite" 
