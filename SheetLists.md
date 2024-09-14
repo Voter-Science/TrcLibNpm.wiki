@@ -6,6 +6,16 @@ Key abilities are:
 - statics on the sheets, such as number of doors hit 
 - a full CSV download of all answer results. 
 
+A single sheet can be in multiple sheetlist.  For example, City Of Bothell splits across Snohomish and King county. Suppose Sheet1 is in Bothell + King, and Sheet2 is in Bothell + Snohomish. You could have 3 Sheetlists: 
+
+| sheetlist | contains  |
+| --- | --- |
+| Bothell | Sheet1, Sheet2 |
+| King | Sheet1 |
+| Snohomish | Sheet2 |
+
+
+
 ## UI support 
 To create a new sheetlist in the UI, use this plugin:
  https://canvas.voter-science.com/plugin/_/NewSheetList
